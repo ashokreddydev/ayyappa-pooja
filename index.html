@@ -72,7 +72,14 @@ button{font:inherit;color:inherit}
 .tb{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:15px;cursor:pointer;white-space:nowrap}
 .tb svg{width:18px;height:18px;flex:none}
 .tb[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
-@media (max-width:420px){#expand span{display:none}#expand{width:40px;padding:0;justify-content:center}}
+@media (max-width:520px){
+  .bar .in{gap:4px;padding:8px 10px;justify-content:space-between;overflow:visible}
+  .bar .tb{width:36px;height:38px;padding:0;justify-content:center;border-radius:11px;font-size:14px}
+  .tb span{display:none}
+  .bar .tb.sq{width:36px}
+  .bar .sp{display:none}
+}
+@media (max-width:360px){.bar .in{gap:2px;padding:8px 6px}.bar .tb,.bar .tb.sq{width:32px;height:36px;border-radius:10px}.tb svg{width:16px;height:16px}}
 .tb.sq{width:40px;padding:0;justify-content:center;font-weight:700}
 .sp{flex:1 0 4px}
 
@@ -180,6 +187,41 @@ ol.names,ul.pairs,ul.songs{list-style:none;margin:6px 0;padding:0}
 footer{text-align:center;color:var(--muted);font-size:14px;margin-top:34px}
 footer::before{content:"❁ ❁ ❁";display:block;color:var(--gold);letter-spacing:10px;margin-bottom:10px}
 @media (min-width:700px){ main{padding-top:14px} .body{padding:10px 26px 22px} }
+/* tools */
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 4px}
+.tcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;box-shadow:0 6px 18px -14px rgba(122,31,18,.45);min-width:0}
+.tcard h4{margin:0 0 4px;font-size:14px;color:var(--muted);font-weight:600;display:flex;align-items:center;gap:6px}
+.dk-day{font-family:"Noto Serif Telugu",serif;font-size:26px;color:var(--accent2);line-height:1.3}
+.dk-sub{font-size:13px;color:var(--muted);line-height:1.5}
+.dk-bar{height:6px;border-radius:9px;background:var(--line);overflow:hidden;margin:6px 0}
+.dk-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--gold));width:0}
+.dk-set{font:inherit;font-size:13px;border:0;background:none;color:var(--accent);padding:2px 0;cursor:pointer}
+.dk-in{font:inherit;font-size:15px;width:100%;padding:6px 8px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);margin-top:4px}
+.japa{width:100%;aspect-ratio:2.2;border:0;border-radius:14px;cursor:pointer;background:radial-gradient(circle at 35% 30%,#fff3d6,#f1cf8a);color:#7a1f12;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2;box-shadow:inset 0 0 0 1.5px rgba(200,144,46,.7);user-select:none;-webkit-user-select:none;touch-action:manipulation;transition:transform .08s}
+.japa:active{transform:scale(.97)}
+.japa b{font-size:30px;font-variant-numeric:tabular-nums}
+.japa small{font-size:12px}
+.jrow{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted);margin-top:6px}
+.jrow button{font:inherit;font-size:13px;border:0;background:none;color:var(--accent);cursor:pointer;padding:2px}
+@media (max-width:360px){.tools{grid-template-columns:1fr}}
+/* search */
+.srch{position:fixed;inset:0;z-index:56;background:var(--bg);display:none;flex-direction:column}
+.srch.on{display:flex}
+.srch .top{display:flex;gap:8px;padding:calc(env(safe-area-inset-top) + 10px) 12px 10px;border-bottom:1px solid var(--line);align-items:center}
+.srch input{flex:1;min-width:0;font:inherit;font-size:18px;padding:10px 14px;border-radius:12px;border:1.5px solid var(--gold);background:var(--card);color:var(--ink);outline:none}
+.srch .res{flex:1;overflow:auto;padding:6px 12px 40px}
+.srch .rs{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:10px 6px;cursor:pointer;line-height:1.55;font-size:16px}
+.srch .rs small{display:block;color:var(--muted);font-size:12.5px}
+.srch mark{background:var(--hl);color:inherit;border-radius:4px;padding:0 2px}
+.srch .empty{color:var(--muted);text-align:center;padding:30px 10px;font-size:15px}
+.flash{animation:flash 1.6s ease}
+@keyframes flash{0%,40%{background:var(--hl);box-shadow:inset 3px 0 0 var(--accent)}}
+/* autoscroll */
+.asc{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom));z-index:26;display:none;align-items:center;gap:4px;background:var(--accent2);color:#fff;border-radius:999px;padding:5px;box-shadow:0 8px 22px -8px rgba(0,0,0,.5)}
+.asc.on{display:flex}
+.asc button{width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:18px;cursor:pointer;display:grid;place-items:center}
+.asc .sp{min-width:40px;text-align:center;font-size:14px;flex:none}
+:root[data-theme="dark"] .asc,.asc{color-scheme:light}
 .sheet{position:fixed;inset:0;z-index:55;display:none;align-items:flex-end;justify-content:center;background:rgba(20,10,5,.45)}
 .sheet.on{display:flex}
 .sheet .pn{width:100%;max-width:520px;background:var(--card);border-radius:22px 22px 0 0;padding:10px 16px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px -10px rgba(0,0,0,.4);animation:up .25s ease}
@@ -196,7 +238,7 @@ footer::before{content:"❁ ❁ ❁";display:block;color:var(--gold);letter-spac
 @media print{
   :root{--bg:#fff;--card:#fff;--ink:#1d120c;--muted:#6b5446;--line:#e3d4c2;--accent:#a3351a;--accent2:#7a1f12;--soft:#f7ecdd;--hl:transparent;--note:#7a4d22;--fs:12.5pt;color-scheme:light}
   body{background:#fff!important;line-height:1.7}
-  .bar,.fab,.endbar,.toc,.prog,.toast,.viewer,.sheet,.hint summary,.chev,.tick,.mandala,.toran,.diya,footer small,#bhajana{display:none!important}
+  .bar,.fab,.endbar,.toc,.prog,.tools,.asc,.srch,.toast,.viewer,.sheet,.hint summary,.chev,.tick,.mandala,.toran,.diya,footer small,#bhajana{display:none!important}
   .hero{background:none!important;color:#7a1f12;padding:0 0 8mm;border-bottom:1.5pt solid #c8902e;margin-bottom:6mm}
   .hero::after,.hero::before{display:none}
   .om{color:#c8902e;text-shadow:none;animation:none;font-size:30pt}
@@ -239,17 +281,31 @@ footer::before{content:"❁ ❁ ❁";display:block;color:var(--gold);letter-spac
 
 <nav class="bar" aria-label="ఉపకరణాలు">
   <div class="in">
-    <button class="tb sq" id="fsDown" aria-label="అక్షరం చిన్నది">అ−</button>
-    <button class="tb sq" id="fsUp" aria-label="అక్షరం పెద్దది">అ+</button>
-    <button class="tb" id="theme" aria-label="రంగు మార్పు"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span>రాత్రి</span></button>
-    <button class="tb" id="wake" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg><span>స్క్రీన్</span></button>
-    <button class="tb" id="pdfBtn" aria-label="PDF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14"/></svg><span>PDF</span></button>
-    <button class="tb" id="expand" aria-label="అన్నీ తెరువు / మూయి"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 15l5 5 5-5M7 9l5-5 5 5"/></svg><span>అన్నీ తెరువు</span></button>
+    <button class="tb sq" id="fsDown" title="అక్షరం చిన్నది" aria-label="అక్షరం చిన్నది">అ−</button>
+    <button class="tb sq" id="fsUp" title="అక్షరం పెద్దది" aria-label="అక్షరం పెద్దది">అ+</button>
+    <button class="tb" id="theme" title="పగలు / రాత్రి" aria-label="రంగు మార్పు"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span>రాత్రి</span></button>
+    <button class="tb" id="wake" title="స్క్రీన్ ఆన్" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg><span>స్క్రీన్</span></button>
+    <button class="tb sq" id="srchBtn" title="వెతుకు" aria-label="వెతుకు"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
+    <button class="tb" id="ascBtn" title="ఆటో స్క్రోల్" aria-label="ఆటో స్క్రోల్"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l5 3.5-5 3.5z" fill="currentColor"/></svg><span>ఆటో</span></button>
+    <button class="tb" id="pdfBtn" title="PDF" aria-label="PDF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14"/></svg><span>PDF</span></button>
+    <button class="tb sq" id="shareBtn" title="షేర్" aria-label="షేర్"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></button>
+    <button class="tb" id="expand" title="అన్నీ తెరువు / మూయి" aria-label="అన్నీ తెరువు / మూయి"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 15l5 5 5-5M7 9l5-5 5 5"/></svg><span>అన్నీ తెరువు</span></button>
   </div>
 </nav>
 
 <main>
   <div class="toc" id="toc"><a href="#prarambham" data-t="prarambham"><b>1</b>ప్రారంభ ప్రార్థన</a><a href="#achamanam" data-t="achamanam"><b>2</b>ఆచమనం – కేశవ నామాలు</a><a href="#sankalpam" data-t="sankalpam"><b>3</b>అక్షతలు · ప్రాణాయామం · కలశం · సంకల్పం</a><a href="#navagraha" data-t="navagraha"><b>4</b>నవగ్రహ స్తోత్రం</a><a href="#ganapati" data-t="ganapati"><b>5</b>శ్రీ విఘ్నేశ్వర అష్టోత్తర శతనామావళి</a><a href="#subrahmanya" data-t="subrahmanya"><b>6</b>శ్రీ సుబ్రహ్మణ్యేశ్వర స్వామి అష్టోత్తర శతనామావళి</a><a href="#lakshmi" data-t="lakshmi"><b>7</b>శ్రీ లక్ష్మీ అష్టోత్తర శతనామావళి</a><a href="#ayyappa108" data-t="ayyappa108"><b>8</b>శ్రీ అయ్యప్ప స్వామి అష్టోత్తర శతనామావళి</a><a href="#angapooja" data-t="angapooja"><b>9</b>శ్రీ అయ్యప్ప స్వామి అథాంగ పూజ</a><a href="#upachara" data-t="upachara"><b>10</b>షోడశోపచారాలు</a><a href="#namaskaram" data-t="namaskaram"><b>11</b>ప్రార్థన · ప్రదక్షిణ · నమస్కారం</a><a href="#pancharatnam" data-t="pancharatnam"><b>12</b>శ్రీ శాస్తా పంచరత్న స్తోత్రం</a><a href="#kshamapana" data-t="kshamapana"><b>13</b>క్షమాపణ మంత్రం · తీర్థం</a><a href="#mangalam" data-t="mangalam"><b>14</b>మంగళ హారతి</a><a href="#bhojanam" data-t="bhojanam"><b>15</b>భోజన మంత్రం · అన్నపూర్ణా స్తోత్రం</a><a href="#saranam" data-t="saranam"><b>16</b>శ్రీ అయ్యప్ప శరణు ఘోష – 108</a><a href="#ninadalu" data-t="ninadalu"><b>17</b>శ్రీ అయ్యప్ప స్వామి నినాదాలు</a><a href="#bhajana" data-t="bhajana"><b>18</b>భజన పాటలు</a></div>
+  <div class="tools">
+    <div class="tcard" id="dk">
+      <h4>🪔 మండల దీక్ష</h4>
+      <div id="dkView"></div>
+    </div>
+    <div class="tcard">
+      <h4>📿 జప కౌంటర్</h4>
+      <button class="japa" id="japa" type="button"><b id="jc">0</b><small id="jr">నొక్కండి · స్వామియే శరణం</small></button>
+      <div class="jrow"><span id="jt">రౌండ్లు: 0</span><button id="jreset" type="button">రీసెట్</button></div>
+    </div>
+  </div>
   <div class="prog"><span id="pt">0 / 0</span><div class="track"><div class="fill" id="pf"></div></div><button id="reset" type="button">మళ్ళీ మొదలు</button></div>
   <details class="sec" id="prarambham">
 <summary><span class="num">1</span><span class="tt"><span class="ti">ప్రారంభ ప్రార్థన</span><span class="sub">గమనిక · ధ్యానం · గణేశ స్తుతి</span></span><span class="tick" aria-hidden="true">✓</span><span class="chev" aria-hidden="true"></span></summary>
@@ -345,6 +401,11 @@ footer::before{content:"❁ ❁ ❁";display:block;color:var(--gold);letter-spac
 
 <button class="fab" id="top" aria-label="పైకి"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 15l6-6 6 6"/></svg></button>
 <div class="toast" id="toast"></div>
+<div class="srch" id="srch" role="dialog" aria-modal="true" aria-label="వెతుకు">
+  <div class="top"><input id="q" type="search" placeholder="పేరు / మంత్రం వెతకండి… (ఉదా: శబరి)" autocomplete="off" enterkeyhint="search"><button class="tb sq" id="srchClose" aria-label="మూసివేయి">✕</button></div>
+  <div class="res" id="res"><p class="empty">ఏదైనా పదం టైప్ చేయండి — అష్టోత్తరాలు, శరణు ఘోష, మంత్రాలు, పాటల పేర్లు అన్నీ వెతుకుతుంది.</p></div>
+</div>
+<div class="asc" id="asc"><button id="aSlow" aria-label="నెమ్మది">−</button><button id="aPlay" aria-label="ఆపు/ప్రారంభం">⏸</button><span class="sp" id="aSpd">1×</span><button id="aFast" aria-label="వేగం">+</button><button id="aStop" aria-label="మూసివేయి">✕</button></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="PDF">
   <div class="pn">
     <div class="grab"></div>
@@ -450,6 +511,71 @@ footer::before{content:"❁ ❁ ❁";display:block;color:var(--gold);letter-spac
   document.getElementById('zIn').onclick=function(){setZoom(zoom+40)};
   document.getElementById('zOut').onclick=function(){setZoom(zoom-40)};
   addEventListener('keydown',function(e){if(!V.classList.contains('on'))return;if(e.key==='Escape')history.back();if(e.key==='ArrowRight')document.getElementById('vNext').click();if(e.key==='ArrowLeft')document.getElementById('vPrev').click()});
+
+  /* deeksha tracker */
+  var dkView=document.getElementById('dkView');
+  function dkRender(){var st=store.get('dkStart',null);
+    if(!st){dkView.innerHTML='<div class="dk-sub">మాల ధారణ తేదీ ఇవ్వండి — రోజు లెక్క చూపిస్తుంది</div><input class="dk-in" type="date" id="dkIn">';
+      document.getElementById('dkIn').onchange=function(e){if(e.target.value){store.set('dkStart',e.target.value);dkRender()}};return}
+    var a=new Date(st+'T00:00:00'),t=new Date();t.setHours(0,0,0,0);var d=Math.floor((t-a)/864e5)+1;
+    var txt,sub;
+    if(d<1){txt=(1-d)+' రోజులలో';sub='దీక్ష ప్రారంభం'}
+    else if(d<=41){txt=d+'వ రోజు';sub='41 రోజుల మండలం · ఇంకా '+(41-d)+' రోజులు'}
+    else {txt=d+'వ రోజు';sub='41 రోజుల మండలం పూర్తయింది 🙏'}
+    dkView.innerHTML='<div class="dk-day">'+txt+'</div><div class="dk-bar"><i style="width:'+Math.max(0,Math.min(100,d/41*100))+'%"></i></div><div class="dk-sub">'+sub+'</div><button class="dk-set" id="dkChg" type="button">తేదీ మార్చు</button>';
+    document.getElementById('dkChg').onclick=function(){store.set('dkStart',null);dkRender()}}
+  dkRender();
+
+  /* japa counter */
+  var jc=store.get('japa',{n:0,r:0}),jEl=document.getElementById('jc'),jt=document.getElementById('jt'),jr=document.getElementById('jr');
+  function jPaint(){jEl.textContent=jc.n;jt.textContent='రౌండ్లు: '+jc.r;jr.textContent=jc.n?('/ 108'):'నొక్కండి · స్వామియే శరణం'}
+  jPaint();
+  document.getElementById('japa').onclick=function(){jc.n++;if(jc.n>=108){jc.n=0;jc.r++;try{navigator.vibrate&&navigator.vibrate([120,60,120])}catch(e){}toast('108 పూర్తి · స్వామియే శరణం అయ్యప్ప 🙏')}else{try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}}store.set('japa',jc);jPaint()};
+  document.getElementById('jreset').onclick=function(){jc={n:0,r:0};store.set('japa',jc);jPaint()};
+
+  /* search */
+  var srch=document.getElementById('srch'),q=document.getElementById('q'),res=document.getElementById('res');
+  var norm=function(x){return x.normalize('NFC').replace(/[‌‍|।॥\s]+/g,' ').toLowerCase()};
+  var index=[];
+  [].forEach.call(document.querySelectorAll('details.sec'),function(sec){var tt=sec.querySelector('.ti').textContent;
+    [].forEach.call(sec.querySelectorAll('.ln,.song,.sh'),function(el){var t=[].map.call(el.childNodes,function(c){return (c.classList&&(c.classList.contains('n')||c.classList.contains('pg')))?'':c.textContent}).join(' ').replace(/\s+/g,' ').trim();if(t)index.push({el:el,sec:sec,tt:tt,t:t,n:norm(t)})})});
+  function esc(x){return x.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function doSearch(){var v=norm(q.value).trim();if(v.length<2){res.innerHTML='<p class="empty">కనీసం 2 అక్షరాలు టైప్ చేయండి.</p>';return}
+    var out=[];for(var i=0;i<index.length&&out.length<60;i++){if(index[i].n.indexOf(v)>-1)out.push(i)}
+    if(!out.length){res.innerHTML='<p class="empty">ఏమీ దొరకలేదు.</p>';return}
+    res.innerHTML=out.map(function(i){var it=index[i],t=esc(it.t),k=esc(q.value.trim());var hi=k?t.split(k).join('<mark>'+k+'</mark>'):t;return '<button class="rs" data-i="'+i+'">'+hi+'<small>'+esc(it.tt)+'</small></button>'}).join('')}
+  q.addEventListener('input',doSearch);
+  res.addEventListener('click',function(e){var b=e.target.closest(".rs");if(!b)return;var it=index[+b.dataset.i];closeSearch();it.sec.open=true;
+    setTimeout(function(){var y=it.el.getBoundingClientRect().top+scrollY-120;scrollTo({top:y,behavior:'smooth'});it.el.classList.remove('flash');void it.el.offsetWidth;it.el.classList.add('flash');if(it.el.classList.contains('song'))it.el.click()},60)});
+  function openSearch(){srch.classList.add('on');document.body.style.overflow='hidden';setTimeout(function(){q.focus()},50)}
+  function closeSearch(){srch.classList.remove('on');document.body.style.overflow=''}
+  document.getElementById('srchBtn').onclick=openSearch;
+  document.getElementById('srchClose').onclick=closeSearch;
+  addEventListener('keydown',function(e){if(e.key==='Escape'&&srch.classList.contains('on'))closeSearch();if(e.key==='/'&&!srch.classList.contains('on')&&document.activeElement.tagName!=='INPUT'){e.preventDefault();openSearch()}});
+
+  /* auto scroll */
+  var asc=document.getElementById('asc'),aPlay=document.getElementById('aPlay'),aSpd=document.getElementById('aSpd');
+  var speeds=[0.5,0.75,1,1.25,1.5,2,2.5,3],si=store.get('asi',2),running=false,raf=0,last=0,acc=0;
+  function paintA(){aSpd.textContent=speeds[si]+'×';aPlay.textContent=running?'⏸':'▶'}
+  function step(ts){if(!running)return;if(last){acc+=(ts-last)/1000*22*speeds[si]*(fs/19);var px=Math.floor(acc);if(px){scrollBy(0,px);acc-=px}
+      if(innerHeight+scrollY>=document.documentElement.scrollHeight-2){running=false;paintA();return}}
+    last=ts;raf=requestAnimationFrame(step)}
+  function play(){running=true;last=0;acc=0;paintA();raf=requestAnimationFrame(step)}
+  function pause(){running=false;cancelAnimationFrame(raf);paintA()}
+  document.getElementById('ascBtn').onclick=function(){asc.classList.add('on');fab.style.visibility='hidden';play();toast('ఆటో స్క్రోల్ · వేగం − / + తో మార్చండి')};
+  aPlay.onclick=function(){running?pause():play()};
+  document.getElementById('aSlow').onclick=function(){si=Math.max(0,si-1);store.set('asi',si);paintA()};
+  document.getElementById('aFast').onclick=function(){si=Math.min(speeds.length-1,si+1);store.set('asi',si);paintA()};
+  document.getElementById('aStop').onclick=function(){pause();asc.classList.remove('on');fab.style.visibility=''};
+  var touchPaused=false;
+  addEventListener('touchstart',function(e){if(running&&!asc.contains(e.target)){pause();touchPaused=true}},{passive:true});
+  addEventListener('touchend',function(){if(touchPaused){touchPaused=false;setTimeout(play,900)}},{passive:true});
+  addEventListener('wheel',function(){if(running){pause()}},{passive:true});
+
+  /* share */
+  document.getElementById('shareBtn').onclick=function(){var url=location.href.split('#')[0],t='శ్రీ అయ్యప్ప స్వామి పూజ – పూజా విధానం, అష్టోత్తరాలు, శరణు ఘోష, భజనలు 🙏';
+    if(navigator.share){navigator.share({title:'శ్రీ అయ్యప్ప పూజ',text:t,url:url}).catch(function(){})}
+    else{window.open('https://wa.me/?text='+encodeURIComponent(t+'\n'+url),'_blank','noopener')}};
 
   /* pdf / print */
   var sheet=document.getElementById('sheet');
