@@ -569,17 +569,21 @@ footer::before{content:"❁ ❁ ❁";display:block;color:var(--gold);letter-spac
   function step(ts){if(!running)return;if(last){acc+=(ts-last)/1000*22*speeds[si]*(fs/19);var px=Math.floor(acc);if(px){scrollBy(0,px);acc-=px}
       if(innerHeight+scrollY>=document.documentElement.scrollHeight-2){running=false;paintA();return}}
     last=ts;raf=requestAnimationFrame(step)}
-  function play(){running=true;last=0;acc=0;paintA();raf=requestAnimationFrame(step)}
-  function pause(){running=false;cancelAnimationFrame(raf);paintA()}
-  document.getElementById('ascBtn').onclick=function(){asc.classList.add('on');fab.style.visibility='hidden';play();toast('ఆటో స్క్రోల్ · వేగం − / + తో మార్చండి')};
+  var ascBtn=document.getElementById('ascBtn'),resumeT=0;
+  function play(){clearTimeout(resumeT);if(running)return;running=true;last=0;acc=0;paintA();raf=requestAnimationFrame(step)}
+  function pause(){clearTimeout(resumeT);running=false;cancelAnimationFrame(raf);paintA()}
+  function openA(){asc.classList.add('on');ascBtn.setAttribute('aria-pressed','true');fab.style.visibility='hidden';play();toast('ఆటో స్క్రోల్ · స్క్రీన్ తాకితే ఆగుతుంది, ▶ తో కొనసాగించండి')}
+  function stopA(){pause();asc.classList.remove('on');ascBtn.setAttribute('aria-pressed','false');fab.style.visibility=''}
+  ascBtn.onclick=function(){asc.classList.contains('on')?stopA():openA()};
   aPlay.onclick=function(){running?pause():play()};
   document.getElementById('aSlow').onclick=function(){si=Math.max(0,si-1);store.set('asi',si);paintA()};
   document.getElementById('aFast').onclick=function(){si=Math.min(speeds.length-1,si+1);store.set('asi',si);paintA()};
-  document.getElementById('aStop').onclick=function(){pause();asc.classList.remove('on');fab.style.visibility=''};
-  var touchPaused=false;
-  addEventListener('touchstart',function(e){if(running&&!asc.contains(e.target)){pause();touchPaused=true}},{passive:true});
-  addEventListener('touchend',function(){if(touchPaused){touchPaused=false;setTimeout(play,900)}},{passive:true});
-  addEventListener('wheel',function(){if(running){pause()}},{passive:true});
+  document.getElementById('aStop').onclick=stopA;
+  // touching / wheeling the page pauses (no auto-resume) – press ▶ to continue
+  addEventListener('touchstart',function(e){if(running&&!asc.contains(e.target)&&!ascBtn.contains(e.target))pause()},{passive:true});
+  addEventListener('wheel',function(){if(running)pause()},{passive:true});
+  addEventListener('keydown',function(e){if(asc.classList.contains('on')&&e.key===' '&&document.activeElement.tagName!=='INPUT'){e.preventDefault();running?pause():play()}});
+  document.addEventListener('visibilitychange',function(){if(document.hidden&&running)pause()});
 
   /* share */
   document.getElementById('shareBtn').onclick=function(){var url=location.href.split('#')[0],t='శ్రీ అయ్యప్ప స్వామి పూజ – పూజా విధానం, అష్టోత్తరాలు, శరణు ఘోష, భజనలు 🙏';
