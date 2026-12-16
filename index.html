@@ -180,6 +180,9 @@ ol.names,ul.pairs,ul.songs{list-style:none;margin:6px 0;padding:0}
 .gest.run .bell i{animation-play-state:running}
 @keyframes ring{0%,100%{transform:rotate(0)}25%{transform:rotate(16deg)}75%{transform:rotate(-16deg)}}
 @media (prefers-reduced-motion:reduce){.arm,.bell i,.orb::after{animation:none}}
+.ln.reading{position:relative}
+.ln.reading::after{content:"";position:absolute;left:10px;right:10px;bottom:3px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--accent),var(--gold));transform-origin:0 50%;animation:readbar var(--rd,3s) linear forwards}
+@keyframes readbar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .endbar{display:flex;justify-content:center;margin-top:18px}
 .done{border:0;background:var(--accent);color:#fff;border-radius:14px;padding:12px 22px;font-size:16px;font-weight:600;cursor:pointer;box-shadow:0 4px 14px -6px var(--accent)}
 .sec.d .done{background:var(--ok)}
@@ -492,6 +495,7 @@ footer::before{content:"❁ ❁ ❁";display:block;color:var(--gold);letter-spac
 
 <script>
 (function(){
+  var LINE_MODE = false; /*LINE_MODE*/
   var SONGS = [{"cat": "గణపతి", "t": "విఘ్న వినాయక విమల గజానన", "p": [2]}, {"cat": "గణపతి", "t": "గణనాథా గణనాథా శ్రీ గణేశ", "p": [3]}, {"cat": "గణపతి", "t": "శుక్లాంబరధరం శశివర్ణం చతుర్భుజం", "p": [4]}, {"cat": "గణపతి", "t": "శ్రీ గణనాథా గజాననా", "p": [5]}, {"cat": "గణపతి", "t": "జై గణేశు జై గణేశు దేవా", "p": [6]}, {"cat": "గణపతి", "t": "శరణం గణేశా", "p": [7]}, {"cat": "గణపతి", "t": "గల్లుగల్లున రావయ్య గణనాథ", "p": [8]}, {"cat": "గణపతి", "t": "ఆదిదేవుడవు నీవయ్యా", "p": [9]}, {"cat": "సాయినాథుడు", "t": "ఎంతెంత దయ నీది ఓ సాయీ", "p": [10]}, {"cat": "సాయినాథుడు", "t": "అల్లా అన్నా అయ్యప్ప అన్నా", "p": [11]}, {"cat": "అమ్మవారు", "t": "అమ్మా దుర్గమ్మా తల్లి దుర్గమ్మా", "p": [12]}, {"cat": "అమ్మవారు", "t": "శ్రీ లక్ష్మీదేవి మా పూజలు గైకొనుమా", "p": [13]}, {"cat": "అమ్మవారు", "t": "చుట్టూ ముట్టూ హైదరాబాదు – నట్టనడుమ చార్మినార్", "p": [14]}, {"cat": "అమ్మవారు", "t": "వాణి నీవే శర్వాణి నీవే", "p": [15]}, {"cat": "అమ్మవారు", "t": "దండాలమ్మా దండాలమ్మా", "p": [16]}, {"cat": "అమ్మవారు", "t": "శ్రీ రాజరాజేశ్వరీ మా తల్లి", "p": [17]}, {"cat": "శివుడు", "t": "శివశివ శంకర భక్తవశంకర", "p": [18]}, {"cat": "శివుడు", "t": "శంభో శంకర నమః శివాయ", "p": [19]}, {"cat": "శివుడు", "t": "ఓం హరా శంకరా – హరహర", "p": [20]}, {"cat": "శివుడు", "t": "శంకరా నాద శరీరపరా", "p": [21]}, {"cat": "శివుడు", "t": "దేవదేవ ధవళాచల మందిర", "p": [22]}, {"cat": "శివుడు", "t": "ఓం శివాయ నమః శివాయ", "p": [23]}, {"cat": "శివుడు", "t": "నమః శివాయ్ ఓం నమః శివాయ్", "p": [24]}, {"cat": "శ్రీరాముడు", "t": "ఏమయ్యా ఓ రామయ్యా", "p": [25]}, {"cat": "శ్రీరాముడు", "t": "అందరి బంధువయా భద్రాచల రామయ్యా", "p": [26]}, {"cat": "శ్రీరాముడు", "t": "గల్ గల్ గజ్జల గంటల మోతల్లా", "p": [27]}, {"cat": "పాండురంగడు", "t": "పాండురంగ పాండురంగ", "p": [28]}, {"cat": "శ్రీకృష్ణుడు", "t": "గురువాయూరప్పా – కృష్ణా గురువాయూరప్పా", "p": [29]}, {"cat": "శ్రీకృష్ణుడు", "t": "రాధే రాధే రాధే గోవిందా", "p": [30]}, {"cat": "వేంకటేశ్వరుడు", "t": "ఆదిశేష అనంతశయన శ్రీనివాసా", "p": [31]}, {"cat": "వేంకటేశ్వరుడు", "t": "ఏడుకొండలవాడ వేంకటరమణా", "p": [32]}, {"cat": "వేంకటేశ్వరుడు", "t": "ఆలోకమిడిచిపెట్టి భూలోకం వచ్చినోడ", "p": [33]}, {"cat": "వేంకటేశ్వరుడు", "t": "శ్రీనివాస వేంకటేశ హరి గోవిందా", "p": [34]}, {"cat": "వేంకటేశ్వరుడు", "t": "ఏడుకొండలెక్కుదామా గోవిందా", "p": [35]}, {"cat": "నాగరాజు", "t": "నాగయ్యా నాగప్పా నాగరాజా", "p": [36]}, {"cat": "నాగరాజు", "t": "నా చిన్ని మణికంఠకు", "p": [37]}, {"cat": "నాగరాజు", "t": "శివుని మెడలో నాగరాజా", "p": [38]}, {"cat": "నాగరాజు", "t": "దిగు దిగు దిగు నాగ", "p": [39]}, {"cat": "నాగరాజు", "t": "దిగు దిగు నాగ (చేతి రాత ప్రతి)", "p": ["hand-14"]}, {"cat": "లక్ష్మీనరసింహుడు", "t": "జై నారసింహ – యాదగిరి నివాసాయ", "p": [40]}, {"cat": "లక్ష్మీనరసింహుడు", "t": "ఉగ్రనారసింహుడవై", "p": [41]}, {"cat": "సుబ్రహ్మణ్యుడు", "t": "హరహరోంహరా స్వామి", "p": [42]}, {"cat": "సుబ్రహ్మణ్యుడు", "t": "మురుగనికి హరోంహర", "p": [43]}, {"cat": "సుబ్రహ్మణ్యుడు", "t": "వేలనికి హరోంహర", "p": [44]}, {"cat": "సుబ్రహ్మణ్యుడు", "t": "ముక్కంటి ముద్దుకుమారా", "p": [45]}, {"cat": "సుబ్రహ్మణ్యుడు", "t": "చిన్ని చిన్ని కావడి బంగారు కావడి", "p": [46]}, {"cat": "సుబ్రహ్మణ్యుడు", "t": "ఫళనిమలై వాసుడా", "p": [47]}, {"cat": "సుబ్రహ్మణ్యుడు", "t": "వేల్ వేల్ వేలయ్యా స్కందా మురుగా", "p": [48]}, {"cat": "అయ్యప్ప", "t": "అయ్యప్పను చూద్దము రారండి", "p": [49, 50]}, {"cat": "అయ్యప్ప", "t": "స్వామి శరణమే శరణం పొన్నయ్యప్పా", "p": [51]}, {"cat": "అయ్యప్ప", "t": "శబరికొండపై వెలసిన అయ్యప్పా", "p": [52]}, {"cat": "అయ్యప్ప", "t": "స్వామియే శరణం శరణమయ్యప్పా", "p": [53]}, {"cat": "అయ్యప్ప", "t": "ఎక్కడ చూసినా నీవే అయ్యప్పా", "p": [54]}, {"cat": "అయ్యప్ప", "t": "నేను నిజమైతే నా స్వామి నిజమౌనా", "p": [55]}, {"cat": "అయ్యప్ప", "t": "శబరిమలై పోదామండి – తందానే నాని", "p": [56, 57]}, {"cat": "అయ్యప్ప", "t": "భూతనాథ సదానందుడా", "p": [58]}, {"cat": "అయ్యప్ప", "t": "దర్శనము ఇయ్యవయ్యా అయ్యప్పా", "p": [59]}, {"cat": "అయ్యప్ప", "t": "ఇరుముడి కట్టు శబరిమలైక్కు", "p": [60]}, {"cat": "అయ్యప్ప", "t": "ఎల్లిందు చూడరా – వావా అయ్యప్ప", "p": [61]}, {"cat": "అయ్యప్ప", "t": "స్వామి అయ్యప్ప శరణం అయ్యప్ప", "p": [62]}, {"cat": "అయ్యప్ప", "t": "శబరీగిరినాథుడా నీకు శతకోటి దండాలు", "p": [63]}, {"cat": "అయ్యప్ప", "t": "స్వామి రా రా రా", "p": [64]}, {"cat": "అయ్యప్ప", "t": "గణనాథుని మూషికవోలె", "p": [65]}, {"cat": "అయ్యప్ప", "t": "ఓ పంచభూతాల్లారా మా స్వామి ఎక్కడా", "p": [66]}, {"cat": "అయ్యప్ప", "t": "అయ్యప్పదేవాయ నమః", "p": [67]}, {"cat": "అయ్యప్ప", "t": "పచ్చాపచ్చని చెట్టురా", "p": [68, 69]}, {"cat": "అయ్యప్ప", "t": "స్వాముల్లారా మీరూ రండి", "p": [70]}, {"cat": "అయ్యప్ప", "t": "రావా రావా అయ్యప్పా", "p": [71]}, {"cat": "అయ్యప్ప", "t": "భగవాన్ శరణం భగవతి శరణం", "p": [72]}, {"cat": "అయ్యప్ప", "t": "పంబావాసా పందళరాజా", "p": [73]}, {"cat": "అయ్యప్ప", "t": "రాజా రాజా పందళరాజ", "p": [74]}, {"cat": "అయ్యప్ప", "t": "నిను చూడక నేనుండగలనా", "p": [75]}, {"cat": "అయ్యప్ప", "t": "పళ్ళికట్టు శబరిమలక్కు", "p": [76]}, {"cat": "అయ్యప్ప", "t": "గళగళగళ గజ్జలు కట్టి", "p": [77]}, {"cat": "హనుమంతుడు", "t": "అతిబలవంతా హనుమంతా", "p": [78]}, {"cat": "హనుమంతుడు", "t": "జైజై భజరంగబలి", "p": [79]}, {"cat": "హనుమంతుడు", "t": "అంజనీతనయుని సంకీర్తన", "p": [80]}, {"cat": "అయ్యప్ప", "t": "కన్నెస్వామి ఓ కన్నెస్వామి", "p": [81]}, {"cat": "అయ్యప్ప", "t": "ఊగే ఉయ్యాలకూ అందమొచ్చెరా", "p": [82]}, {"cat": "అయ్యప్ప", "t": "ఉయ్యాల ఊగుచున్నాడు", "p": [83]}, {"cat": "అయ్యప్ప", "t": "పడిపాట", "p": [84]}, {"cat": "మంగళం", "t": "మంగళహారతి పాట – శంకరాయ", "p": [85]}, {"cat": "మంగళం", "t": "మంగళహారతి పాట – మంగళం మంగళం", "p": [86]}, {"cat": "మంగళం", "t": "నమస్కార మంత్రం", "p": [87, 88]}, {"cat": "మంగళం", "t": "క్షమాపణ మంత్రము", "p": [89]}, {"cat": "మంగళం", "t": "హరివరాసనం (జోలపాట)", "p": [90, 91]}];
   var root = document.documentElement;
   var store = {
@@ -549,6 +553,7 @@ footer::before{content:"❁ ❁ ❁";display:block;color:var(--gold);letter-spac
     var was=ln.classList.contains('cur');
     var sec=ln.closest('.body'); sec.querySelectorAll('.ln.cur').forEach(function(x){x.classList.remove('cur')});
     if(!was) ln.classList.add('cur');
+    if(LINE_MODE&&window.__lineJump) window.__lineJump(ln);
   });
 
   /* back to top */
@@ -638,10 +643,39 @@ footer::before{content:"❁ ❁ ❁";display:block;color:var(--gold);letter-spac
   document.getElementById('aFast').onclick=function(){si=Math.min(speeds.length-1,si+1);store.set('asi',si);paintA()};
   document.getElementById('aStop').onclick=stopA;
   // touching / wheeling the page pauses (no auto-resume) – press ▶ to continue
-  addEventListener('touchstart',function(e){if(running&&!asc.contains(e.target)&&!ascBtn.contains(e.target))pause()},{passive:true});
+  addEventListener('touchstart',function(e){if(running&&!LINE_MODE&&!asc.contains(e.target)&&!ascBtn.contains(e.target))pause()},{passive:true});
+  addEventListener('touchmove',function(e){if(running&&LINE_MODE&&!asc.contains(e.target))pause()},{passive:true});
   addEventListener('wheel',function(){if(running)pause()},{passive:true});
   addEventListener('keydown',function(e){if(asc.classList.contains('on')&&e.key===' '&&document.activeElement.tagName!=='INPUT'){e.preventDefault();running?pause():play()}});
   document.addEventListener('visibilitychange',function(){if(document.hidden&&running)pause()});
+
+  /* line-by-line reading (v2): highlight each line for as long as it takes to read, then move on */
+  if(LINE_MODE){
+    var curEl=null,tmr=0;
+    function syl(t){var n=0;for(var i=0;i<t.length;i++){var c=t.charCodeAt(i);if(c>=0x0C05&&c<=0x0C39&&t.charCodeAt(i+1)!==0x0C4D)n++;else if(c>=48&&c<=57)n+=0.3}return n}
+    function readMs(el){var c=el.cloneNode(true);[].forEach.call(c.querySelectorAll('.n,.pg'),function(x){x.remove()});return Math.max(1400,syl(c.textContent)*280+400)/speeds[si]}
+    function lines(){return [].filter.call(document.querySelectorAll('details.sec[open] .body .ln'),function(el){return el.offsetParent!==null})}
+    function firstVisible(){var L=lines();for(var i=0;i<L.length;i++){if(L[i].getBoundingClientRect().top>90)return L[i]}return L[0]||null}
+    function mark(el){document.querySelectorAll('.ln.cur,.ln.reading').forEach(function(x){x.classList.remove('cur','reading')});
+      el.classList.add('cur','reading');var ms=readMs(el);el.style.setProperty('--rd',ms+'ms');
+      var r=el.getBoundingClientRect(),target=scrollY+r.top-innerHeight*0.32;scrollTo({top:Math.max(0,target),behavior:'smooth'});return ms}
+    function go(el){clearTimeout(tmr);if(!el){pause();return}curEl=el;var ms=mark(el);if(running)tmr=setTimeout(next,ms)}
+    function next(){if(!running)return;var L=lines(),i=L.indexOf(curEl);
+      if(i>-1&&i<L.length-1){go(L[i+1]);return}
+      // end of this section: mark it done and continue in the next section
+      var sec=curEl&&curEl.closest('details.sec'),k=secs.indexOf(sec),nx=secs[k+1];
+      if(sec){done[sec.id]=true;store.set('done',done);paintDone()}
+      if(nx&&nx.id!=='bhajana'){sec.open=false;nx.open=true;setTimeout(function(){go(nx.querySelector('.body .ln'))},450)}
+      else{pause();toast('పూజ సంపూర్ణం · స్వామియే శరణం అయ్యప్ప 🙏')}}
+    play=function(){clearTimeout(resumeT);if(running)return;running=true;paintA();
+      var start=(curEl&&curEl.isConnected&&curEl.offsetParent&&curEl.getBoundingClientRect().top>-50&&curEl.getBoundingClientRect().top<innerHeight)?curEl:(document.querySelector('details.sec[open] .ln.cur')||firstVisible());
+      if(!start){var o=secs.filter(function(x){return !done[x.id]})[0]||secs[0];o.open=true;start=o.querySelector('.body .ln')}
+      go(start)};
+    pause=function(){clearTimeout(resumeT);clearTimeout(tmr);running=false;paintA();if(curEl)curEl.classList.remove('reading')};
+    window.__lineJump=function(el){if(running){go(el)}else{curEl=el}};
+    var _spd=function(){if(running&&curEl)go(curEl)};
+    document.getElementById('aSlow').addEventListener('click',_spd);document.getElementById('aFast').addEventListener('click',_spd);
+  }
 
   /* share */
   document.getElementById('shareBtn').onclick=function(){var url=location.href.split('#')[0],t='శ్రీ అయ్యప్ప స్వామి పూజ – పూజా విధానం, అష్టోత్తరాలు, శరణు ఘోష, భజనలు 🙏';
